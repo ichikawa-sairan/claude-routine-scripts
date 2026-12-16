@@ -1,0 +1,19 @@
+# テキストファイルはすべて LF にそろえる（サーバーと同じ。core.autocrlf の設定に関係なく LF になる）
+* text=auto eol=lf
+
+# バイナリファイル
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.mp4   binary
+*.zip   binary
+*.wpress binary
+*.eot   binary
+*.ttf   binary
+*.woff  binary
+*.woff2 binary
+*.wasm  binary
