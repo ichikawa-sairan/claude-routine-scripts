@@ -52,6 +52,7 @@ HEAD = r"""<!doctype html>
     --accent-game: #b8315f; --accent-game-bg: #fbe4ec;
     --accent-travel: #9c6b1f; --accent-travel-bg: #f6eedb;
     --accent-forest: #0f7a72; --accent-forest-bg: #dcf1ee;
+    --seen: #ffffff; --seen-bg: #556070;
     --accent-hb: #ffffff; --accent-hb-bg: #00a4de;
     --link-hover: #1c4682;
     --visited: #8a7bb5;
@@ -71,7 +72,7 @@ HEAD = r"""<!doctype html>
       --accent-car: #7fcf9f; --accent-car-bg: #1d3326;
       --accent-game: #ef8fb0; --accent-game-bg: #3d1d29;
       --accent-travel: #e3bd78; --accent-travel-bg: #3a2f1a;
-      --accent-forest: #7fd3c9; --accent-forest-bg: #17332f;
+      --accent-forest: #7fd3c9; --accent-forest-bg: #17332f; --seen: #1c2531; --seen-bg: #c3ccd8;
       --accent-hb: #ffffff; --accent-hb-bg: #0a8cc0;
       --visited: #9a8cc4;
     }
@@ -86,7 +87,7 @@ HEAD = r"""<!doctype html>
     --accent-car: #7fcf9f; --accent-car-bg: #1d3326;
     --accent-game: #ef8fb0; --accent-game-bg: #3d1d29;
     --accent-travel: #e3bd78; --accent-travel-bg: #3a2f1a;
-    --accent-forest: #7fd3c9; --accent-forest-bg: #17332f;
+    --accent-forest: #7fd3c9; --accent-forest-bg: #17332f; --seen: #1c2531; --seen-bg: #c3ccd8;
     --accent-hb: #ffffff; --accent-hb-bg: #0a8cc0;
     --visited: #9a8cc4;
   }
@@ -133,7 +134,7 @@ HEAD = r"""<!doctype html>
   .hb[hidden] { display: none; }
   .hb.zero { color: var(--ink-faint); background: transparent; padding-left: 2px; }
   .hb:hover { text-decoration: underline; }
-  .item.seen .tag::after { content: "・既出"; }
+  .tag.seen { color: var(--seen); background: var(--seen-bg); }
   .title a { font-size: 1.08rem; font-weight: 700; line-height: var(--title-line-height); color: var(--ink); text-decoration: none; text-wrap: balance; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 0.15s ease, color 0.15s ease; }
   .title a:visited { color: var(--visited); }
   .title a:hover, .title a:focus-visible { color: var(--link-hover); background-size: 100% 1px; }
@@ -270,7 +271,7 @@ def main():
         out.append(f"""    <li class="{li}">
       <span class="index">{i:02d}</span>
 {thumb}      <div class="item-body">
-        <div class="labels"><span class="tag {cls}">{esc(label)}</span><a class="hb" href="{esc(hb)}" target="_blank" rel="noopener" data-url="{esc(url)}" hidden>B!&nbsp;<span class="hb-n"></span></a></div>
+        <div class="labels">{'<span class="tag seen">既出</span>' if it.get("seen") else ""}<span class="tag {cls}">{esc(label)}</span><a class="hb" href="{esc(hb)}" target="_blank" rel="noopener" data-url="{esc(url)}" hidden>B!&nbsp;<span class="hb-n"></span></a></div>
         <span class="title"><a href="{esc(url)}" target="_blank" rel="noopener">{esc(it["title"])}</a></span>
         <p class="desc">{esc(it["desc"])}</p>
       </div>
